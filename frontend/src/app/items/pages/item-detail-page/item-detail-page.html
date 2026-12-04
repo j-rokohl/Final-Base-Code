@@ -1,0 +1,33 @@
+<a class="back-link" routerLink="/items">Back to Items</a>
+
+@if (isLoading()) {
+<section class="message-card" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Loading Items...</p>
+</section>
+} @else if (errorMessage()) {
+<section class="message-card error-card" role="alert">
+    <h1>Could not load this item</h1>
+    <p>{{ errorMessage() }}</p>
+    <div class="page-actions">
+        <button class="secondary-button" type="button" (click)="loadItem()">Try Again</button>
+        <a class="plain-link" routerLink="/items">Return to Items</a>
+    </div>
+</section>
+} @else if (item(); as item){
+<article class="detail-card">
+    <div class="detail-topline">
+        <span class="product-icon" aria-hidden="true"> item.icon || '📦'</span>
+    </div>
+    <p class="eyebrow">Item Details</p>
+    <h1>{{ item.name }}</h1>
+    <p class="detail-location">{{ item.description }}</p>
+    <p class="detail-location">{{ item.category }}</p>
+    <p class="detail-location">{{ item.price }}</p>
+    <p class="detail-location">{{ item.photo }}</p>
+    <div class="page-actions">
+        <a [routerLink]="['/item', item._id, 'edit' ]">Edit Item</a>
+        <a routerLink="/items">Back to Catalog</a>
+    </div>
+</article>
+}

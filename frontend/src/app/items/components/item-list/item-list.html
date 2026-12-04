@@ -1,0 +1,60 @@
+<section class="product-section" aria-labelledby="product-heading">
+    <div class="section-heading list-heading">
+        <div>
+            <h2 id="product-heading">Items</h2>
+            <p>Choose edit on a card to load its values into the form.</p>
+        </div>
+        <div class="list-actions">
+            <span class="count-badge">{{ items.length }} {{ items.length === 1 ? 'item' : 'items' }} </span>
+            <button class="secondary-button" type="button" [disabled]="isLoading" (click)="refreshRequested.emit()">
+                {{ isLoading ? 'Loading...' : 'Refresh Items' }}
+            </button>
+        </div>
+    </div>
+
+    @if (isLoading && items.length === 0) {
+    <section class="message-card">
+        <span class="spinner"></span>
+        <p>Loading items...</p>
+    </section>
+    } @else if (errorMessage){
+    <section>
+        <h2>Could not load items</h2>
+        <p>{{ errorMessage }}</p>
+        <button class="text-button" type="button" (click)="refreshRequested.emit()">Try Again</button>
+    </section>
+    } @else if (items.length === 0) {
+    <section class="message-card">
+        <h2>No items Yet</h2>>
+        <p>The API Responded Successfully but its items collection is empty.</p>
+    </section>
+    } @else {
+    <section aria-labelledby="items-heading">
+        <div class="section-heading">
+            <h2 class="items-heading">items</h2>
+            <span class="count-badge">{{ items.length }}</span>
+        </div>
+
+        <div class="item-grid">
+            @for ( item of items; track item._id) {
+            <article class="item-card">
+                <div class="item-topline">
+                    <span class="item-icon" aria-hidden="true">{{ item.photo || '📦' }}</span>
+                </div>
+
+                <h3>{{ item.name }}</h3>
+                @if (item.description) {
+                <p class="description">{{ item.description }}</p>
+                }
+                <p class="price">{{ item.price | currency: 'USD' }}</p>
+                <button type="button" [routerLink]="['/item', item._id]">View Details</button>
+                <button class="edit-button" type="button" [routerLink]="['/item', item._id, 'edit']">
+                Edit Item</button>
+                <button (click)="deleteRequested.emit(item)">Delete</button>
+            </article>
+            }
+        </div>
+    </section>
+    }
+
+</section>
